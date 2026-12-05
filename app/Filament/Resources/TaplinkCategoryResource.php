@@ -5,10 +5,12 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\TaplinkCategoryResource\Pages;
 use App\Filament\Resources\TaplinkCategoryResource\RelationManagers\TaplinksRelationManager;
 use App\Models\TaplinkCategory;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class TaplinkCategoryResource extends Resource
@@ -34,6 +36,11 @@ class TaplinkCategoryResource extends Resource
         return $form
             ->schema([
                 TextInput::make('name')->label('Название')->required()->maxLength(191),
+                Select::make('project')
+                    ->label('Проект')
+                    ->options(TaplinkCategory::PROJECTS)
+                    ->default(TaplinkCategory::PROJECT_OKOLOKALYANA)
+                    ->required(),
                 TextInput::make('order')->label('Порядок')->numeric(),
             ]);
     }
@@ -45,8 +52,16 @@ class TaplinkCategoryResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('id')->label('ID')->sortable(),
                 Tables\Columns\TextColumn::make('name')->label('Название')->searchable(),
+                Tables\Columns\TextColumn::make('project')
+                    ->label('Проект')
+                    ->formatStateUsing(fn ($state) => TaplinkCategory::PROJECTS[$state] ?? $state),
                 Tables\Columns\TextColumn::make('order')->label('Порядок')->sortable(),
                 Tables\Columns\TextColumn::make('links_count')->label('Ссылки')->counts('links'),
+            ])
+            ->filters([
+                SelectFilter::make('project')
+                    ->label('Проект')
+                    ->options(TaplinkCategory::PROJECTS),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
