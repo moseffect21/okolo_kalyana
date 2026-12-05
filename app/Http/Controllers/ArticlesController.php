@@ -24,7 +24,7 @@ class ArticlesController extends Controller
         $updates = articles::with('category')->where(['show_main' => 1])->orderBy('updated_at', 'desc')->take(5)->get()->makeHidden(['content']);
         $fillers = TobaccoFiller::with(['brand', 'bowl', 'hookah_block', 'coal_placement', 'coal', 'hookah', 'smoker', 'tobacco'])->orderBy('created_at', 'desc')->take(10)->get();
         $products = products::with('category')->orderBy('created_at', 'desc')->take(10)->get();
-        $partners = partners::where('show_main', 1)->get();
+        $partners = partners::where('show_main', 1)->forProject(partners::PROJECT_OKOLOKALYANA)->get();
         $team = team::get();
 
         return response()->json([

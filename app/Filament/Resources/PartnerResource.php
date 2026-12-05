@@ -7,11 +7,13 @@ use App\Filament\Support\Fields;
 use App\Filament\Support\VoyagerFile;
 use App\Models\Brand;
 use App\Models\partners;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -37,6 +39,15 @@ class PartnerResource extends Resource
             ->schema([
                 Fields::name(required: true),
                 Fields::slug(partners::class, required: false),
+                Select::make('project')
+                    ->label('Проект')
+                    ->options(partners::PROJECTS)
+                    ->default(partners::PROJECT_OKOLOKALYANA)
+                    ->required(),
+                TextInput::make('url')
+                    ->label('Внешняя ссылка')
+                    ->maxLength(191)
+                    ->nullable(),
                 TextInput::make('short_desc')->label('Кратко')->required()->maxLength(191)->columnSpanFull(),
                 VoyagerFile::image('photo', 'partners')->label('Фото')->required()->columnSpanFull(),
                 Fields::html('description', 'Описание', required: true),
@@ -53,10 +64,19 @@ class PartnerResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('id')->label('ID')->sortable(),
                 Tables\Columns\TextColumn::make('name')->label('Название')->searchable(),
+                Tables\Columns\TextColumn::make('project')
+                    ->label('Проект')
+                    ->formatStateUsing(fn ($state) => partners::PROJECTS[$state] ?? $state),
+                Tables\Columns\TextColumn::make('url')->label('Внешняя ссылка'),
                 Tables\Columns\TextColumn::make('slug')->label('Slug')->searchable()->toggleable(),
                 Tables\Columns\TextColumn::make('brand.name')->label('Бренд'),
                 VoyagerFile::imageColumn('photo')->label('Фото'),
                 Tables\Columns\IconColumn::make('show_main')->label('На главной')->boolean(),
+            ])
+            ->filters([
+                SelectFilter::make('project')
+                    ->label('Проект')
+                    ->options(partners::PROJECTS),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

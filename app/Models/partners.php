@@ -10,7 +10,26 @@ class partners extends Model
 {
     use HasFactory;
 
+    public const PROJECT_OKOLOKALYANA = 'okolokalyana';
+
+    public const PROJECT_NOSACHEV = 'nosachev';
+
+    public const PROJECTS = [
+        self::PROJECT_OKOLOKALYANA => 'okolokalyana.ru',
+        self::PROJECT_NOSACHEV => 'nosachev.online',
+    ];
+
     protected $guarded = ['id'];
+
+    public function setUrlAttribute($value): void
+    {
+        $this->attributes['url'] = ($value === null || $value === '') ? null : $value;
+    }
+
+    public function scopeForProject($query, string $project)
+    {
+        return $query->where('project', $project);
+    }
 
     public function videos()
     {
