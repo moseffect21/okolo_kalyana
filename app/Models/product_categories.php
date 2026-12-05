@@ -9,6 +9,7 @@ use App\Models\products;
 
 class product_categories extends Model
 {
+    protected $guarded = ['id'];
 
 
     public function products()

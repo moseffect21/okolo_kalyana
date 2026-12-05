@@ -125,5 +125,5 @@ Route::group(['prefix' => '/api/v1'], function () {
 Route::get('/{path?}', [
     'uses' => 'ReactController@show',
     'as' => 'react',
-    'where' => ['path' => '.*']
+    'where' => ['path' => '^(?!admin(?:/|$)|panel(?:/|$)|livewire(?:/|$)).*'],
 ]);

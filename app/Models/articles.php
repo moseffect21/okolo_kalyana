@@ -10,6 +10,12 @@ class articles extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
+    public function author()
+    {
+        return $this->belongsTo(User::class, 'authors_id');
+    }
 
     public function comments()
     {

@@ -10,6 +10,8 @@ class products extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     public function comments()
     {
         return $this->hasMany(comments::class, 'prod_id', 'id');

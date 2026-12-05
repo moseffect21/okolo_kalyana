@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Taplink extends Model
 {
     use HasFactory;
+
+    protected $guarded = ['id'];
     
     /**
      * The attributes that should be hidden for arrays.

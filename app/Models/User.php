@@ -2,14 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends \TCG\Voyager\Models\User
+class User extends \TCG\Voyager\Models\User implements FilamentUser
 {
     use HasFactory, Notifiable;
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if (filled($this->vk_id) || filled($this->fb_id) || filled($this->google_id)) {
+            return false;
+        }
+
+        return $this->hasRole('admin');
+    }
 
     public function articles()
     {
@@ -25,6 +34,8 @@ class User extends \TCG\Voyager\Models\User
         'name',
         'email',
         'password',
+        'nickname',
+        'avatar',
     ];
 
     /**

@@ -10,6 +10,8 @@ class partners extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     public function videos()
     {
         return $this->hasMany('App\Models\articles', 'partner_id', 'id')->where('type', 'video');

@@ -10,6 +10,8 @@ class HookahBlock extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     public function brand(): HasOne
     {
         return $this->hasOne('App\Models\Brand', 'id', 'brand_id');

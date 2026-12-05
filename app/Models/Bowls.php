@@ -9,6 +9,8 @@ class Bowls extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     public function brand()
     {
         return $this->hasOne('App\Models\Brand', 'id', 'brand_id');
